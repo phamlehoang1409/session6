@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let libraries = ["toan", "van", "anh"];
+        let adminUser = "admin";
+        let adminPass = "12345";
+        let attempts = 0;
+        let isAuthenticated = false;
+
+        while (attempts < 3) {
+            let u = prompt("nhap tai khoan:");
+            let p = prompt("nhap mat khau:");
+
+            if (u === adminUser && p === adminPass) {
+                isAuthenticated = true;
+                alert("dang nhap thanh cong");
+                break;
+            } else {
+                attempts++;
+                alert("sai. con " + (3 - attempts) + "lan");
+            }
+        }
+
+        if (!isAuthenticated) {
+            alert("tai khoan da bi khoa");
+        } else {
+            let isRunning = true;
+            while (isRunning) {
+                let menu = "--- menu thu vien ---\n" +
+                    "1. nhap lo sach moi\n" +
+                    "2. hien thi danh sach\n" +
+                    "3. tim kiem sach\n" +
+                    "4. cap nhat ten sach\n" +
+                    "5. dao nguoc ke sach\n" +
+                    "6. nhap kho tu nguon khac\n" +
+                    "7. thoat\n" +
+                    "chon chuc nang (1-7):";
+
+                let choice = +prompt(menu);
+
+                switch (choice) {
+                    case 1:
+                        let inputString = prompt("nhap danh sach sach");
+                        if (inputString) {
+                            let tempWord = "";
+                            let countBefore = libraries.length;
+                            for (let i = 0; i <= inputString.length; i++) {
+                                if (i === inputString.length || inputString[i] === ",") {
+                                    if (tempWord !== "") {
+                                        let start = 0;
+                                        while (start < tempWord.length && tempWord[start] === " ") start++;
+                                        let end = tempWord.length - 1;
+                                        while (end >= 0 && tempWord[end] === " ") end--;
+
+                                        let cleanWord = "";
+                                        for (let j = start; j <= end; j++) {
+                                            cleanWord += tempWord[j];
+                                        }
+
+                                        if (cleanWord !== "") {
+                                            libraries[libraries.length] = cleanWord;
+                                        }
+                                        tempWord = "";
+                                    }
+                                } else {
+                                    tempWord += inputString[i];
+                                }
+                            }
+                            alert("da them " + (libraries.length - countBefore) + "cuon");
+                        }
+                        break;
+
+                    case 2:
+                        let listDisplay = "danh sach sach hien co:\n";
+                        for (let i = 0; i < libraries.length; i++) {
+                            listDisplay += (i + 1) + ". " + libraries[i] + "\n";
+                        }
+                        alert(listDisplay);
+                        break;
+
+                    case 3:
+                        let searchName = prompt("nhap ten sach can tim:");
+                        let foundIndex = -1;
+                        for (let i = 0; i < libraries.length; i++) {
+                            if (libraries[i] === searchName) {
+                                foundIndex = i;
+                                break;
+                            }
+                        }
+                        if (foundIndex !== -1) {
+                            alert(`sach ${searchName} tim thay tai vi tri thu ${foundIndex}`);
+                        } else {
+                            alert("khong tim thay");
+                        }
+                        break;
+
+                    case 4:
+                        let oldName = prompt("nhap ten sach can sua:");
+                        let updateIdx = -1;
+                        for (let i = 0; i < libraries.length; i++) {
+                            if (libraries[i] === oldName) {
+                                updateIdx = i;
+                                break;
+                            }
+                        }
+                        if (updateIdx !== -1) {
+                            libraries[updateIdx] = prompt("nhap ten moi:");
+                            alert("cap nhat thanh cong");
+                        } else {
+                            alert("sach khong ton tai");
+                        }
+                        break;
+
+                    case 5:
+                        for (let i = 0; i < libraries.length / 2; i++) {
+                            let temp = libraries[i];
+                            libraries[i] = libraries[libraries.length - 1 - i];
+                            libraries[libraries.length - 1 - i] = temp;
+                        }
+                        let revRes = "da dao nguoc:\n";
+                        for (let i = 0; i < libraries.length; i++) {
+                            revRes += "index " + i + ": " + libraries[i] + "\n";
+                        }
+                        alert(revRes);
+                        break;
+
+                    case 6:
+                        let otherBranch = ["sach ky nang", "truyen tranh"];
+                        for (let i = 0; i < otherBranch.length; i++) {
+                            libraries[libraries.length] = otherBranch[i];
+                        }
+                        alert("da gop kho sach thanh cong");
+                        break;
+
+                    case 7:
+                        alert("hen gap lai");
+                        isRunning = false;
+                        break;
+
+                    default:
+                        alert("lua chon khong hop le.");
+                        break;
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
